@@ -1,0 +1,17 @@
+{
+  "name": "terra-intelligence",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web",
+    "packages/ui",
+    "packages/types"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@terra/web",
+    "build:web": "npm run build --workspace=@terra/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "test:ui": "npm run test --workspace=@terra/ui",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

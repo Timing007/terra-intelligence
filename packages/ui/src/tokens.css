@@ -1,0 +1,100 @@
+/* Terra Intelligence Design Tokens — Blue / Teal Scientific Workstation Theme */
+:root {
+  /* Core Palette (Deep Navy / Slate / Teal / Cyan-Ice) */
+  --forest: #0B1A24;          /* App background, inner surfaces, inputs */
+  --charcoal: #112430;        /* Panels, cards, topbar, modals */
+  --earth: #244A5E;           /* Uniform hairline borders */
+  --olive: #1E6073;           /* Secondary teal fills & bars */
+  --sandstone: #5EC4D4;       /* Primary teal accent, active nav, sliders */
+  --ivory: #E6F2F5;           /* Primary text on dark; selected-item card surface */
+  --sage: #8EB4C2;            /* Secondary text, inactive icons, grid lines */
+  --copper: #38B2CE;          /* Anomaly emphasis, key callouts */
+
+  /* Derived same-family tints/shades for WCAG AA contrast & surface hierarchy */
+  --forest-deep: #08131A;     /* Deepest canvas / map & 3D gutter */
+  --charcoal-elevated: #173140; /* Hover rows & elevated interactive cards */
+  --copper-deep: #1A6E82;     /* Primary CTA fill (with #E6F2F5 text) */
+  --copper-bright: #67D4E8;   /* High-contrast anomaly text & highlights */
+  --olive-bright: #7FC8D9;    /* Bright teal helper text */
+  --earth-subtle: rgba(36, 74, 94, 0.55);
+
+  /* Semantic roles derived strictly from blue/teal family */
+  --semantic-success: var(--sage);
+  --semantic-warning: var(--sandstone);
+  --semantic-anomaly: var(--copper-bright);
+  --semantic-cta: var(--copper-deep);
+
+  /* Typography */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+
+  /* Motion */
+  --ease-terra: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.terra-focus-ring:focus-visible {
+  outline: 2px solid var(--sandstone);
+  outline-offset: 2px;
+}
+
+/* Uniform structural utility classes for consistent workstation chrome */
+.terra-card {
+  border-radius: 4px;
+  border: 1px solid rgba(36, 74, 94, 0.78);
+  background-color: var(--charcoal);
+}
+
+.terra-surface {
+  border-radius: 4px;
+  border: 1px solid rgba(36, 74, 94, 0.65);
+  background-color: var(--forest);
+}
+
+.terra-btn-primary {
+  border-radius: 4px;
+  border: 1px solid var(--sandstone);
+  background-color: var(--copper-deep);
+  color: var(--ivory);
+  transition: background-color 150ms var(--ease-terra), border-color 150ms var(--ease-terra);
+}
+.terra-btn-primary:hover {
+  background-color: #21859D;
+  border-color: var(--copper-bright);
+}
+
+.terra-btn-secondary {
+  border-radius: 4px;
+  border: 1px solid var(--earth);
+  background-color: var(--charcoal);
+  color: var(--ivory);
+  transition: background-color 150ms var(--ease-terra), border-color 150ms var(--ease-terra);
+}
+.terra-btn-secondary:hover {
+  background-color: var(--charcoal-elevated);
+  border-color: var(--sandstone);
+}
+
+/* Subtle coordinate dot-grid motif (low opacity, background only) */
+.terra-topo-bg {
+  background-color: var(--forest);
+  background-image: radial-gradient(rgba(94, 196, 212, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Consistent custom range sliders */
+input[type="range"] {
+  accent-color: var(--sandstone);
+}

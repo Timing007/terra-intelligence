@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.venv/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Next.js / Build outputs
+apps/web/.next/
+apps/web/out/
+.turbo/
+*.tsbuildinfo
+
+# Local runtime state & databases
+terra_dev.db
+terra_dev.db-journal
+.terra_storage/
+
+# Environment & secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Netlify local link state
+.netlify/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

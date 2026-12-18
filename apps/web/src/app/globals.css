@@ -1,0 +1,13 @@
+@import "maplibre-gl/dist/maplibre-gl.css";
+@import "../../../../packages/ui/src/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  background-color: #0B1A24;
+  color: #E6F2F5;
+  font-family: var(--font-sans);
+}

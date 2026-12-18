@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terra-api
+  labels:
+    app: terra-intelligence
+    component: api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: terra-api
+  template:
+    metadata:
+      labels:
+        app: terra-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/terra-intelligence/api:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: terra-api-secrets
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: terra-web
+  labels:
+    app: terra-intelligence
+    component: web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: terra-web
+  template:
+    metadata:
+      labels:
+        app: terra-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/terra-intelligence/web:latest
+          ports:
+            - containerPort: 3000
